@@ -1,5 +1,5 @@
--- ShawtyLib 1.0.0: a library for scripts of the penablox Lua window. How to use it: README.md
-local VERSION = "1.0.0"
+-- ShawtyLib 1.0.1: a library for scripts of the penablox Lua window. How to use it: README.md
+local VERSION = "1.0.1"
 
 -- facts of the game (build v670)
 local GAME = {
@@ -207,11 +207,11 @@ local function new()
 
 	function shawtylib.scoped() return (tonumber(ask(weapon.get_scope_level)) or 0) > 0 end
 
-	-- the ragebot's target. The game scans every enemy to answer, so one answer is kept for three ticks
+	-- the ragebot's target. The game runs a whole ragebot search to answer, so it is asked four times a second at most
 	local target, targetAt = nil, -10
 	function shawtylib.target()
 		local now = clock()
-		if now >= targetAt and now - targetAt < 0.045 then return target end
+		if now >= targetAt and now - targetAt < 0.25 then return target end
 		targetAt = now
 		local t = ask(rage.get_target)
 		target = nil

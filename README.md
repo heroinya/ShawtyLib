@@ -63,9 +63,9 @@ end)
 ### Автохитшанс
 
 ```lua
-shawtylib.on("tick", function()
-	local target = shawtylib.target()
-	local best = target and shawtylib.hit_chance(target.distance, "head", { speed = 0, on_ground = true })
+shawtylib.every(0.1, function()
+	local enemy = shawtylib.nearest()
+	local best = enemy and shawtylib.hit_chance(enemy.distance, "head", { speed = 0, on_ground = true })
 	shawtylib.hitchance(best and math.max(35, math.floor(best * 0.8)) or nil)
 end)
 ```
@@ -168,7 +168,7 @@ end)
 | `shawtylib.enemies()` | список живых врагов |
 | `shawtylib.nearest()` | ближайший враг |
 | `shawtylib.at_crosshair()` | враг у прицела и сколько до него пикселей |
-| `shawtylib.target()` | цель рейджа; игра перебирает ради неё всех врагов, поэтому ответ хранится 3 тика |
+| `shawtylib.target()` | цель рейджа; игра ради ответа заново ищет её по всем врагам, это дорого, поэтому обновляется не чаще 4 раз в секунду. Если хватает ближайшего врага, бери `nearest()` |
 | `shawtylib.me()` | ты: `alive`, `health`, `position`, `velocity`, `speed`, `on_ground`, `crouching`, `weapon`, `scoped` |
 | `shawtylib.weapon()` | что в руках: `scout`, `awp`, `auto`, `deagle`, `tec9`, `r8`, `he`, `molotov`, `knife`, `zeus`, `c4`, `other` |
 
